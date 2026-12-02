@@ -166,7 +166,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap hero">
     <span class="eyebrow">Private pilot · Apple Silicon</span>
     <h1>Private documents&nbsp;in.<br> Training data you can trace&nbsp;out.</h1>
-    <p class="lede">Chaos-to-Model turns a folder of PDFs, scans, ebooks and office files into training data on one Mac. Every row keeps its source file, its page and the box on that page, so a generated answer can be traced to the passage it came from.</p>
+    <p class="lede">Chaos-to-Model turns a folder of PDFs, scans, EPUB ebooks and modern office files into training data on one Mac. Every row keeps its source file and its place in that file (for a PDF or scan, the page and where known the box on it), so a generated answer can be traced to the passage it came from.</p>
     <div class="actions">
       <a class="btn primary" href="#demos">Watch the demos</a>
       <a class="btn" href="https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/main/docs/benchmarks.md">Read the benchmark</a>
@@ -239,7 +239,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="legend" aria-label="Status legend">
         <span><span class="chip shipped">Shipped</span> in the current engine</span>
         <span><span class="chip mixed">Partly shipped</span> some layers built</span>
-        <span><span class="chip roadmap">Roadmap</span> planned, not built</span>
+        <span><span class="chip roadmap">Not built</span> sketched, not on the plan as of December 1, 2026</span>
       </div>
       <div class="grid" id="clips"></div>
     </div>
@@ -285,19 +285,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <script>
 const CLIPS = [
-  ["01-architecture", "Architecture", "mixed", "The full vision. The document path from parsing to validated datasets and evaluation is built; audio and video inputs, steering vectors, multilingual augmentation and cluster compute are planned."],
-  ["02-ingestion", "Ingestion", "mixed", "Sandboxed document parsing keyed by SHA-256 into a manifest is built. Audio transcription and video keyframes are planned."],
+  ["01-architecture", "Architecture", "mixed", "The full vision. The document path from parsing to validated datasets and evaluation is built; audio and video inputs, steering vectors, multilingual augmentation and cluster compute are not built."],
+  ["02-ingestion", "Ingestion", "mixed", "Sandboxed document parsing keyed by SHA-256 into a manifest is built. Audio transcription and video keyframes are not built."],
   ["03-naive-extraction", "Naive extraction", null, "The problem c2m exists to solve: text pulled straight from PDF bytes loses layout, and with it meaning."],
   ["04-structure-aware", "Structure-aware reading", "shipped", "The page becomes a structured document whose headings, sections and tables keep their place."],
-  ["05-deduplication", "Layered deduplication", "mixed", "Exact and near-duplicate layers are built. Semantic deduplication by embedding similarity is planned."],
-  ["06-dataset-layers", "Three dataset layers", "mixed", "Pretraining text and instruction sets are built. Steering vectors are planned."],
-  ["07-pretraining-corpora", "Pretraining corpora", "mixed", "Structure-aware chunks and model-written figure descriptions are built. Interleaved image tokens are planned."],
+  ["05-deduplication", "Layered deduplication", "mixed", "Exact and near-duplicate layers are built. Semantic deduplication by embedding similarity is not built."],
+  ["06-dataset-layers", "Three dataset layers", "mixed", "Pretraining text and instruction sets are built. Steering vectors are not built."],
+  ["07-pretraining-corpora", "Pretraining corpora", "mixed", "Structure-aware chunks and model-written figure descriptions are built. Interleaved image tokens are not built; rows that pair a page image with its text are planned."],
   ["08-sft-datasets", "Fine-tuning sets", "shipped", "An illustration of where instruction data leads: domain knowledge with a voice. SFT, preference and RL sets are built."],
   ["09-sft-synthesis", "Grounded synthesis", "shipped", "Candidates are mined from passages, checked against their evidence, and written as SFT and preference sets."],
   ["10-steering-vectors", "Steering vectors", "roadmap", "Contrastive response pairs as a third dataset layer, for behaviour control at inference."],
   ["11-vector-anatomy", "Anatomy of a steering vector", "roadmap", "The mean difference of hidden states between contrastive completions."],
 ];
-const LABEL = { shipped: "Shipped", mixed: "Partly shipped", roadmap: "Roadmap" };
+const LABEL = { shipped: "Shipped", mixed: "Partly shipped", roadmap: "Not built" };
 const grid = document.getElementById("clips");
 for (const [id, title, status, text] of CLIPS) {
   const n = id.slice(0, 2);

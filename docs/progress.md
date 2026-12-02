@@ -2,11 +2,11 @@
 
 # Progress
 
-Where c2m stands on November 4, 2026, what has been shown working, and what comes next.
+The timeline runs to 1 December 2026. The tables below it give the status of 4 November 2026, and the build log runs to 1 December; the status of 1 December 2026 is in the [README](../README.md#progress).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/timeline-dark.svg">
-  <img alt="Timeline from the first commit on October 7, 2026 to five of six evaluation folds scored on November 4, 2026." src="../assets/charts/timeline-light.svg" width="880">
+  <img alt="Timeline from the first commit on 7 October 2026 to one command, c2m make, on 30 November and its hardening after review on 1 December 2026. Next: count the pages that qualify, then rows with page images." src="../assets/charts/timeline-light.svg" width="880">
 </picture>
 
 ## Demo films
@@ -33,7 +33,7 @@ All three show real output from the engine on real documents, and none simulates
   </tr>
 </table>
 
-## What exists today
+## What existed on November 4, 2026
 
 | Area | Shipped | In progress | Roadmap |
 | --- | --- | --- | --- |
@@ -72,8 +72,13 @@ All three show real output from the engine on real documents, and none simulates
 | Nov 3 | Cross-validation protocol committed, then the runs started. |
 | Nov 3–4 | Figures stage: pictures, charts and diagrams become text, tested end to end. |
 | Nov 4 | 5 of 6 folds scored. |
+| Nov 5 | Linux checks pass on a GPU pod; a learned quality score; question variants; vetting; decontamination at export; the generator and judge served on a rented GPU machine. |
+| Nov 6 | Reasoning recipes; a second question writer. |
+| Nov 29 | Search across every passage; CI on Linux for every push. |
+| Nov 30 | `c2m make`: a folder to a verified dataset in one command. |
+| Dec 1 | `c2m make` hardened after review. |
 
-## Next
+## Next, as of November 4, 2026
 
 1. **Finish the benchmark.** Fold 6, then seeds 1 and 2. Results go into [the report](benchmarks.md) whatever they show.
 2. **Calibrate the judge.** Label a sample by hand so the LLM judge's verdicts can be trusted in exports.

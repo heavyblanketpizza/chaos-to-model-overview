@@ -15,9 +15,11 @@
   <a href="#questions"><b>FAQ</b></a>
 </p>
 
-**Chaos-to-Model** (`c2m`) turns a folder of PDFs, scans, ebooks, office files and web pages into training data on one Apple Silicon Mac. Every row it exports keeps its source file, its page, the box on that page, and each step and model that touched it. You can trace a generated answer back to the passage it came from.
+**Chaos-to-Model** (`c2m`) turns a folder of PDFs, scans, EPUB ebooks, modern office files and saved web pages into training data, on a machine you control. Every row it exports keeps its source file, its place in that file (for a PDF or scan, the page and, where known, the box on it), and each step and model that touched it. You can trace a generated answer back to the passage it came from.
 
-This repository is the public overview: the idea, the demos, how the work is going, and how c2m compares with **Unsloth Data Recipes** and **NVIDIA NeMo Curator** on the same files. The engine itself is private while it is in pilot.
+**The goal is one command: a folder in, a finished dataset out, nothing to do by hand in between.** Since 30 November 2026 one command, `c2m make FOLDER`, runs the whole path. What it still needs from a person is listed under [Progress](#progress).
+
+This repository is the public overview: the idea, the demos, how the work is going, and how c2m compares with **Unsloth Data Recipes** and **NVIDIA NeMo Curator** on the same files. The engine itself is private while it is in pilot; to ask for access, see [Questions](#questions).
 
 ## Watch it run
 
@@ -25,7 +27,7 @@ This repository is the public overview: the idea, the demos, how the work is goi
   <img alt="Terminal recording: c2m parses a two-page Korean scan, opens the extracted table beside its source page, compares three pipelines on the same file, and verifies a signed export." src="assets/films/live-session.gif" width="880">
 </a>
 
-<sub>A recorded terminal session at 2×, in a demo console that drives the real engine. The parse, the table, its source box and the signature check are live output; the recipe comparison reads the recorded benchmark runs. Narrated version and full-length films on the <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/">demo page</a>.</sub>
+<sub>A terminal session recorded in early November 2026, shown at 2×, in a demo console that drives the real engine. The parse, the table, its source box and the signature check are live output; the recipe comparison reads the recorded benchmark runs. Narrated version and full-length films on the <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/">demo page</a>.</sub>
 
 ## At a glance
 
@@ -34,7 +36,7 @@ This repository is the public overview: the idea, the demos, how the work is goi
   <img alt="A scanned 310-page guide: c2m extracted 203,577 characters, Unsloth refused the upload, NeMo Curator extracted 309. On 28 scanned pages c2m read 4,337 Korean characters against 162 for each baseline. In 8 Korean PDFs c2m kept 6,727 table rows against 4,622 and 0. All of c2m's generated questions are in the passage's language, against 92.6% and 29.7%." src="assets/charts/kpis-light.svg" width="880">
 </picture>
 
-<sub>Same 12 files for every pipeline, matched by SHA-256: eight Korean agricultural guides and four Project Gutenberg books. Same local teacher model. Counts describe extracted output, not accuracy. Setup, caveats and every number: <a href="docs/benchmarks.md">docs/benchmarks.md</a>.</sub>
+<sub>From the benchmark published on 4 November 2026. Same 12 files for every pipeline, matched by SHA-256: eight Korean agricultural guides and four Project Gutenberg books. Same local teacher model. Counts describe extracted output, not accuracy. Unsloth ran with its default OCR settings, which allow 20 scanned pages in one upload; the guide needed 37, so its upload was refused. NeMo Curator's GPU PDF parser was not run: a plain text-layer reader stood in for it, so Curator's first three cards show that reader's output. Setup, caveats and every number: <a href="docs/benchmarks.md">docs/benchmarks.md</a>.</sub>
 
 ## Why this exists
 
@@ -45,13 +47,13 @@ Open-weight models are easy to get. Training data made from a team's own documen
 - Two editions of one book land on both sides of the train/test split, and the evaluation looks better than it is.
 - Nobody can say which page a bad training example came from, or whether the dataset taught the model anything.
 
-c2m makes that path one local workflow: read the documents faithfully, apply the team's rules about what may be used, keep a trace for every row, and measure what the result teaches a model.
+c2m makes that path one local workflow: read each document, tables and scans included, apply the team's rules about what may be used, keep a trace for every row, and measure what the result teaches a model.
 
 ## How it works
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/pipeline-dark.svg">
-  <img alt="Six stages: ingest, read, curate, generate, export, measure. Lineage travels with every row." src="assets/charts/pipeline-light.svg" width="880">
+  <img alt="Six stages: ingest, read, curate, generate, export, measure. One command, c2m make FOLDER, runs stages 1 to 5; finished work is saved as it goes, so a rerun carries on from there. Lineage travels with every row: the source file's hash, its place in that file (the page and the box on it, where known), and every step, tool version and model that touched it." src="assets/charts/pipeline-light.svg" width="880">
 </picture>
 
 <table>
@@ -68,7 +70,7 @@ c2m makes that path one local workflow: read the documents faithfully, apply the
   <tr>
     <td width="50%" valign="top">
       <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/#concept"><img alt="Animation: layered deduplication with exact, near-duplicate and semantic filters." src="assets/clips/05-deduplication.gif"></a>
-      <br><b>Layered deduplication.</b> Exact and near-duplicate layers <code>shipped</code>; semantic layer <code>roadmap</code>
+      <br><b>Layered deduplication.</b> Exact and near-duplicate layers <code>shipped</code>; the semantic layer it shows <code>not built</code>
     </td>
     <td width="50%" valign="top">
       <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/#concept"><img alt="Animation: grounded synthesis from document chunks into SFT and preference datasets." src="assets/clips/09-sft-synthesis.gif"></a>
@@ -77,27 +79,29 @@ c2m makes that path one local workflow: read the documents faithfully, apply the
   </tr>
 </table>
 
-All eleven concept animations, each marked shipped or roadmap, are in [docs/how-it-works.md](docs/how-it-works.md).
+All eleven concept animations, each marked shipped, planned or not built, are in [docs/how-it-works.md](docs/how-it-works.md).
 
 ### Architecture: built and planned
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/architecture-dark.png">
-  <img alt="The architecture in November 2026. Control plane: a runner (c2m run), a store (Lance and DuckDB) and compute on a Mac plus Runpod pods with open models, in place of the original sketch's Prefect or Dagster, Postgres and Ray or Spark. Data plane: PDF, EPUB, office, text and image files go through extract and parse with vision-model readers, a canonical representation that keeps the page and box of every row, normalize, layered dedup, synthesis in each document's own language, validation by checks and a judge, then a pretraining corpus, an SFT set and preference and RL sets, evaluation by a proxy loop, and a registry of signed bundles. Planned: a quality score, repeating the best works, reasoning recipes, checks by the student model, delta preference pairs and KTO, and new training arms. Dropped from the sketch: audio and video, and the steering-vector builder. Next, in order: Linux checks, judge labels, quality score, reasoning recipes, A/B tests, the student in the loop, page-image QA." src="assets/charts/architecture-light.png" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/architecture-dark.svg">
+  <img alt="The architecture on 1 December 2026. Solid boxes are built, dashed boxes are planned, and grey struck-through items were sketched earlier and not built. Control plane: the runner is c2m make and c2m run, not Prefect or Dagster; the store is Lance and DuckDB with a search index, not Postgres; compute is a Mac, with a Runpod GPU machine for the writing and judging models, running open models, not Ray or Spark. Data plane: PDF and EPUB, Office and HTML, and text and image files, but not audio or video, go through extract and parse with vision-model readers into a canonical representation that keeps each row's place in its file, then normalize, with an opt-in quality score, and layered deduplication; repeating top works was not built. Synthesize writes in each language, with reasoning recipes; validate runs checks and a judge; student checks were not built. Out come datasets and sidecars: a corpus with lessons, an SFT set, preference and RL sets, and test sets; delta pairs for KTO and a steering builder were not built. Eval runs the proxy loop, without DPO arms, and every export is a signed bundle. Next: count the pages that qualify, then page-to-Markdown rows, and later questions asked on page images." src="assets/charts/architecture-light.svg" width="880">
 </picture>
 
-<sub>Solid boxes are built and dashed boxes are planned, as of November 5, 2026. Struck-out grey labels were in the original sketch and were dropped: steering vectors lost to plain prompting in controlled tests, and a cluster stack is the wrong size for one Mac.</sub>
+<sub>Solid boxes are built and dashed boxes are planned, as of 1 December 2026; struck-out grey labels were sketched earlier and are not built. Postgres, a cluster stack and the steering-vector builder were dropped: Lance and DuckDB do the store's work, a cluster is the wrong size for one Mac, and steering vectors lost to plain prompting in controlled tests. Prefect or Dagster, audio and video, and four items this drawing showed as planned on 5 November (repeating the best works, checks by the student model, delta pairs for KTO and DPO training arms) are not built and have no date.</sub>
 
 ## Follow one number
 
+Every exported row keeps the hash of its source file, its place in that file, and every step and model that produced it. For a PDF or scan the place is the page and, where known, the box around the text; for an ebook, an office file or a web page it is the paragraph or table.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/story-dark.svg">
-  <img alt="A scanned Korean rose guide, page 14: the 2019 cultivated area is 247 hectares. c2m parses the table and keeps its file hash, page, box and processing steps. A training question from the same guide cites its glossary entry on page 301. The research export holding it is signed and verifies." src="assets/charts/story-light.svg" width="880">
+  <img alt="A scanned Korean rose guide, page 14: the 2019 cultivated area is 247 hectares. c2m parses the table and keeps its file hash, page, box and processing steps. A training question from the same guide cites its glossary entry on page 301. The research export of 3 November 2026 holding it is signed and verifies." src="assets/charts/story-light.svg" width="880">
 </picture>
 
 ## Benchmarks
 
-Three pipelines read the same 12 files and generated training sets with the same local teacher, `Qwen3.8-27B` (4-bit, MLX). Unsloth ran its **PDF Document QA** recipe at a pinned Studio commit. NeMo Curator ran its **Nemotron-CC** recipes (DiverseQA and Wikipedia-style rephrasing) at v1.4.0. Every change from the upstream recipes is listed in [the report](docs/benchmarks.md#how-the-baselines-were-run).
+In the benchmark published on 4 November 2026, three pipelines read the same 12 files and generated training sets with the same local teacher, `Qwen3.8-27B` (4-bit, MLX). Unsloth ran its **PDF Document QA** recipe at a pinned Studio commit. NeMo Curator ran its **Nemotron-CC** recipes (DiverseQA and Wikipedia-style rephrasing) at v1.4.0. Every change from the upstream recipes is listed in [the report](docs/benchmarks.md#how-the-baselines-were-run).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/scans-dark.svg">
@@ -116,7 +120,7 @@ Three pipelines read the same 12 files and generated training sets with the same
 
 ### Does the data teach a model more?
 
-A small student is tuned on each pipeline's set and asked about works it never saw, under a [protocol committed before any run](docs/protocol/c2m.folds-1.md). Results so far, reported as they came out:
+A small student is tuned on each pipeline's set and asked about works it never saw, under a [protocol committed before any run](docs/protocol/c2m.folds-1.md). Results as published on 4 November 2026, from five of the test's six folds:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/proxy-scores-dark.svg">
@@ -128,7 +132,7 @@ A small student is tuned on each pipeline's set and asked about works it never s
 - **The primary score, "contains the answer", does not separate the three sets.** The untuned student scores highest on it because it answers at length; tuning teaches all three students to answer briefly.
 - **NeMo Curator's students give the gold answer the highest likelihood**, clearly ahead of c2m on that score.
 - **Format matters.** c2m's set includes 140 short-answer rows that ask for the same short copied reply as the evaluation; the baselines have none. An earlier single split (21 questions, 2 works), run before c2m added those rows, favoured Unsloth on exact match. Both are in the report.
-- **Still to run:** fold 6 of 6, and seeds 1 and 2 of the robustness check. They will be added here whatever they show.
+- **Not added yet:** fold 6 of 6, which was scored on 4 November. Seeds 1 and 2 of the robustness check were not run.
 
 The paired differences, per question source, are in [the full report](docs/benchmarks.md#5-what-a-small-model-learns).
 
@@ -136,19 +140,21 @@ The paired differences, per question source, are in [the full report](docs/bench
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/timeline-dark.svg">
-  <img alt="Timeline from the first commit on October 7, 2026 to five of six evaluation folds scored on November 4, 2026, with next steps: fold 6, robustness seeds, judge calibration, external pilot." src="assets/charts/timeline-light.svg" width="880">
+  <img alt="Timeline from the first commit on 7 October 2026 to one command, c2m make, on 30 November and its hardening after review on 1 December 2026. Next: count the pages that qualify, then rows with page images." src="assets/charts/timeline-light.svg" width="880">
 </picture>
 
-| | Status on November 4, 2026 |
+| | Status on 1 December 2026 |
 | --- | --- |
-| **Engine** | Local Python library and CLI, about 25,500 lines, with about 1,050 tests. Runs are cached and resume where they stopped. |
-| **Formats** | PDFs (text and scanned), EPUB, office files, web pages. Figures and charts become text. |
+| **Engine** | Local Python library and CLI, about 30,000 lines, with about 1,400 tests. Finished work is saved as it goes: stop a run with Ctrl-C and the next run carries on where it stopped; after a crash, at most about 30 seconds of finished work is done again. One command, `c2m make FOLDER`, runs everything from reading the files to a verified export. |
+| **Formats** | PDFs (text and scanned), EPUB, modern Office and OpenDocument files, web pages, Markdown, LaTeX, plain text, and images read as scanned pages. Figures and charts become text. |
 | **Languages tested** | Korean, English, French |
-| **Outputs** | Pretraining text, SFT, preference and RL sets, token shards. Parquet with dataset cards, lineage and a signed manifest. |
-| **Evaluation** | Proxy student on held-out works; cross-validated benchmark against two public recipes, 5 of 6 folds scored. |
-| **Next** | Finish the benchmark, calibrate the judge against human labels, and run an external pilot on a customer's own documents. |
+| **Outputs** | Pretraining text and the lessons written from it; SFT, preference and RL sets; test sets for evaluation; optional token shards. Parquet with dataset cards, lineage and a signed manifest. |
+| **Runs on** | An Apple Silicon Mac; the writing and judging models can also run on a rented GPU machine. On Linux the tests pass on CPU, but no whole folder has been run on Linux, with or without an NVIDIA GPU. |
+| **Evaluation** | Proxy student on held-out works; a cross-validated benchmark against two public recipes, published for 5 of its 6 folds. |
+| **Still by hand** | Telling `c2m make` how to start your models; recording the rights you hold in each document before a public export; settling pages the readers disagree on; labelling question-and-answer pairs by hand (at least 200, and 50 in each language) until the judge agrees with people well enough to filter an export; a language where it does not is exported unjudged. |
+| **Next** | Rows that carry page images, starting with a count of the pages that qualify. Today every row is text. |
 
-Shipped, in progress and roadmap, item by item: [docs/progress.md](docs/progress.md).
+The status of 4 November 2026, item by item, and the build log: [docs/progress.md](docs/progress.md).
 
 ## What is public here
 
@@ -157,28 +163,28 @@ Shipped, in progress and roadmap, item by item: [docs/progress.md](docs/progress
 | The idea, the demos and the concept animations | Engine source code |
 | Benchmark results as JSON and CSV in [`data/`](data/benchmarks) | Prompts, checks and thresholds |
 | The evaluation protocol, byte for byte as committed | Configuration and model settings |
-| The code that draws every chart, in [`tools/`](tools) | Customer and pilot documents |
+| The code that draws every chart and diagram, in [`tools/`](tools) | Customer and pilot documents |
 
-Every chart is drawn from the files in `data/` by `tools/`; none is drawn by hand.
+Every benchmark chart is drawn from the files in `data/` by `tools/`, which also draws the banner and the diagrams; none of them is drawn by hand.
 
 ## Questions
 
 <details>
 <summary><b>Does anything leave the machine?</b></summary>
 
-Parsing, OCR, generation, judging and training run on the Mac, with open-weight models served on loopback. The one networked feature, web lookup for document metadata, can be switched off; it is off in the benchmark runs.
+Parsing, OCR, generation, judging and training run on your Mac, with open-weight models served on the Mac itself. You can choose to serve the writing and judging models on a GPU machine you rent instead; the passages they work on are then on that machine while it works. No AI company's service sees your documents. One command, `c2m metadata describe`, searches the web for a document's title, author or ISBN, by default only for documents marked public, and only when you run it; it was not used for the benchmark. Nothing else is built to send a document's text out.
 </details>
 
 <details>
 <summary><b>What does it run on?</b></summary>
 
-An Apple Silicon Mac. The benchmark and the films were made on one M3 Max.
+An Apple Silicon Mac; the writing and judging models can also run on a rented GPU machine. On Linux the tests pass on CPU, but no whole folder has been run on Linux, with or without an NVIDIA GPU. The benchmark and the films were made on one M3 Max.
 </details>
 
 <details>
 <summary><b>Why compare against Unsloth Data Recipes and NeMo Curator?</b></summary>
 
-They are the closest public tools for turning documents into training data, one aimed at individual developers and one at large-scale curation. Both were run as published, with the same teacher, the same files and the same generation budget per task. Where a recipe needed a change to run on this hardware, the change is recorded. NeMo Curator's GPU PDF parser and quality classifiers need an NVIDIA GPU and were not part of this configuration, so its PDF results describe its CPU text-layer path.
+They are the closest public tools for turning documents into training data, one aimed at individual developers and one at large-scale curation. Both were run as published, with the same teacher, the same files and the same generation budget per task. Where a recipe needed a change to run on this hardware, the change is recorded. NeMo Curator's GPU PDF parser and quality classifiers need an NVIDIA GPU and were not run; a plain text-layer reader stood in for the parser, so the PDF results in Curator's column are that reader's.
 </details>
 
 <details>

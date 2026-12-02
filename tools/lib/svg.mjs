@@ -19,6 +19,8 @@ const FONT_FILES = {
   700: 'Pretendard-Bold.otf',
   brand: 'BricolageGrotesque-Bold.ttf',
   mono: 'MartianMono-StdRg.otf',
+  code: 'CascadiaMono-Regular.otf',
+  strong: 'CascadiaMono-SemiBold.otf',
 };
 
 const cache = new Map();

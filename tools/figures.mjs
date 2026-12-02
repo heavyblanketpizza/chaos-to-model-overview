@@ -1,9 +1,10 @@
-// Renders the banner, the pipeline diagram, the timeline and the "follow one number" story.
+// Renders the banner, the pipeline diagram, the timeline, the "follow one number" story and the architecture.
 //   cd tools && npm install && node figures.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { Svg, measure, hbar, rect, line, circle } from './lib/svg.mjs';
 import { THEMES, css } from './lib/theme.mjs';
+import { architecture } from './architecture.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const W = 880;
@@ -45,19 +46,20 @@ function stepBadge(svg, n, x, y) {
 // ---------- pipeline ----------
 
 function pipeline(theme) {
-  const H = 420;
+  const H = 488;
   const stages = [
     ['Ingest', 'Hash and keep every original. Parsers run in a macOS sandbox, so a hostile file stays contained.'],
-    ['Read', 'Layout-aware parsing. Hard pages are re-read by vision OCR; when readers disagree, a person decides.'],
+    ['Read', 'Layout-aware parsing. Hard pages are re-read by vision models. Tables stay tables; figures are described.'],
     ['Curate', 'Repair Korean line breaks and tables, group editions into works, find duplicates, flag personal data.'],
-    ['Generate', 'Grounded Q&A, rephrases and preference pairs from a local model, each checked against its passage.'],
+    ['Generate', 'Questions, answers and lessons from a local model, each checked against its passage; a judge can grade them.'],
     ['Export', 'A rights profile decides what ships: Parquet shards, dataset card, lineage and a signed manifest.'],
     ['Measure', 'Tune a small student on the export and score it on works it never saw, at a fixed budget.'],
   ];
   const svg = new Svg(W, H, {
     title: 'How Chaos-to-Model works',
-    desc: 'Six stages on one Mac. ' + stages.map(([n, d], i) => `${i + 1}. ${n}: ${d}`).join(' ') +
-      ' Lineage travels with every row: source file hash, page, box, and every step and model that touched it.',
+    desc: 'Six stages. ' + stages.map(([n, d], i) => `${i + 1}. ${n}: ${d}`).join(' ') +
+      ' One command, c2m make FOLDER, runs stages 1 to 5; finished work is saved as it goes, so a rerun carries on from there.' +
+      ' Lineage travels with every row: the source file hash, its place in that file (the page and the box on it, where known), and every step and model that touched it.',
     css: css(theme),
   });
   svg.add(rect(0.5, 0.5, W - 1, H - 1, 'bd', 16));
@@ -81,13 +83,21 @@ function pipeline(theme) {
   const xr = PAD + 2 * (cw + gx) + cw / 2;
   const xl = PAD + cw / 2;
   svg.add(`<path class="smut" d="M${xr} ${r1 + 4}V${r1 + 14}H${xl}V${r2 - 4}"/>`, arrow(xl, r2 - 12, xl, r2 - 4));
-  // The lineage rail under everything.
-  const ry = rows[1] + ch + 28;
+  // One command for stages 1 to 5, then the lineage rail under everything.
+  const cy = rows[1] + ch + 28;
+  svg.add(rect(PAD, cy, W - PAD * 2, 56, 'trk', 28));
+  const cmd = 'c2m make FOLDER';
+  const cmdW = measure(cmd, 13, 'code') + 28;
+  svg.add(rect(PAD + 14, cy + 13, cmdW, 30, 'c2m', 15));
+  svg.text(cmd, PAD + 28, cy + 32.5, { size: 13, weight: 'code', cls: 'sf' });
+  svg.text('One command runs stages 1 to 5', PAD + cmdW + 30, cy + 25, { size: 14, weight: 600 });
+  svg.text('folder in, signed dataset out · finished work is saved as it goes, so a rerun carries on from there', PAD + cmdW + 30, cy + 43, { size: 12.5, cls: 'ink2' });
+  const ry = cy + 56 + 12;
   svg.add(rect(PAD, ry, W - PAD * 2, 56, 'pill', 28));
   svg.add(circle(PAD + 28, ry + 28, 6, 'c2m'));
   for (let i = 0; i < 6; i++) svg.add(circle(PAD + 60 + i * 9, ry + 28, 1.6, 'c2m'));
   svg.text('Lineage travels with every row', PAD + 124, ry + 25, { size: 14, weight: 600, cls: 'pillInk' });
-  svg.text('source SHA-256 · page · box on the page · every step, tool version and model that touched it', PAD + 124, ry + 43, { size: 12.5, cls: 'pillInk' });
+  svg.text('source SHA-256 · place in the file (page and box, where known) · every step, tool version and model', PAD + 124, ry + 43, { size: 12.5, cls: 'pillInk' });
   return svg;
 }
 
@@ -97,15 +107,15 @@ function timeline(theme) {
   const H = 318;
   const items = [
     ['Oct 7', 'First commit', true],
-    ['Oct 8', 'Lineage-carrying tables, curation, export', true],
-    ['Oct 9', 'Rights vocabulary, grounded synthesis, sandboxed parsers', true],
-    ['Oct 10', 'Judge and proxy-student loop', true],
-    ['Nov 1', '12-file Korean, English and French corpus', true],
-    ['Nov 2', 'Vision OCR escalation, Korean PDF repairs', true],
-    ['Nov 3', 'Unsloth and NeMo Curator baselines, signed export', true],
-    ['Nov 3', 'Evaluation protocol committed before any run', true],
-    ['Nov 4', 'Figures stage; 5 of 6 folds scored', true],
-    ['Next', 'Fold 6, seeds 1-2, judge calibration, external pilot', false],
+    ['Oct 8–10', 'Tables with lineage, curation, export, grounded synthesis, judge', true],
+    ['Nov 1–2', '12 files in three languages; vision OCR for hard pages', true],
+    ['Nov 3–4', 'Benchmark against two public tools; figures described', true],
+    ['Nov 5', 'Linux checks pass on a GPU pod; quality score', true],
+    ['Nov 6', 'Reasoning recipes; a second question writer', true],
+    ['Nov 29', 'Search across every passage', true],
+    ['Nov 30', 'One command, folder to dataset: c2m make', true],
+    ['Dec 1', 'The one-command run hardened after review', true],
+    ['Next', 'Count pages, then rows with page images', false],
   ];
   const svg = new Svg(W, H, {
     title: 'Progress since the first commit',
@@ -113,8 +123,8 @@ function timeline(theme) {
     css: css(theme),
   });
   svg.add(rect(0.5, 0.5, W - 1, H - 1, 'bd', 16));
-  svg.text('Four weeks, from first commit to a pre-registered benchmark', PAD, 50, { size: 19, weight: 600 });
-  svg.text('Built on one M3 Max. Dates are 2026, Korea time.', PAD, 74, { size: 13.5, cls: 'ink2' });
+  svg.text('Eight weeks, from first commit to one command', PAD, 50, { size: 19, weight: 600 });
+  svg.text('Built on one M3 Max, with rented GPU machines for the larger models. Dates are 2026.', PAD, 74, { size: 13.5, cls: 'ink2' });
   const y = 186;
   const x0 = PAD + 40;
   const x1 = W - PAD - 40;
@@ -143,14 +153,14 @@ function embed(file) {
 }
 
 function story(theme) {
-  const H = 806;
+  const H = 828;
   const svg = new Svg(W, H, {
     title: 'Follow one number',
     desc:
       'Step 1: page 14 of a scanned 310-page Korean rose guide shows a table whose 2019 cultivated area is 247 hectares. ' +
-      'Step 2: c2m parses the table into rows and keeps its source: the file hash, page 14, the box on the page, and the steps ingest, parse and flatten. ' +
+      'Step 2: c2m parses the table into rows and keeps its source: the file hash, page 14, the box on the page, and the steps ingest, parse, escalate, flatten, compose and export. ' +
       'Step 3: a generated training question asks what 차광재배 means; the answer, 볕가림 가꾸기, cites the glossary on page 301 and passed 10 of 10 checks. ' +
-      'Step 4: the research export containing it holds 377 SFT, 70 preference and 140 RL rows, and c2m verify confirms all 17 signed files.',
+      'Step 4: the research export of 3 November 2026 containing it holds 377 SFT, 70 preference and 140 RL rows, and c2m verify confirms all 17 signed files.',
     css: css(theme),
   });
   svg.add(rect(0.5, 0.5, W - 1, H - 1, 'bd', 16));
@@ -179,7 +189,7 @@ function story(theme) {
   // 2. The parsed table, 3. the training row.
   y = iy + ih + 52;
   const cw = (W - PAD * 2 - 24) / 2;
-  const ch = 286;
+  const ch = 308;
   const lx = PAD;
   const rx = PAD + cw + 24;
   for (const x of [lx, rx]) svg.add(rect(x, y - 30, cw, ch, 'trk', 12));
@@ -213,7 +223,8 @@ function story(theme) {
   const lineage = [
     ['source', 'sha256 6a5066d5…c3a949'],
     ['page', '14 · box 38.8, 517.3 → 397.5, 581.0 pt'],
-    ['steps', 'ingest → parse → flatten'],
+    ['steps', 'ingest → parse → escalate →'],
+    ['', 'flatten → compose → export'],
   ];
   lineage.forEach(([k, v], i) => {
     svg.text(k, lx + 16, ty + 8 + i * 22, { size: 12, cls: 'mut' });
@@ -245,7 +256,7 @@ function story(theme) {
   svg.add(rect(PAD, y, W - PAD * 2, 64, 'pill', 12));
   stepBadge(svg, 4, PAD + 16, y + 38);
   svg.text('The export is signed', PAD + 48, y + 38, { size: 15, weight: 600, cls: 'pillInk' });
-  svg.text('research / bb21256d · SFT 377 rows · preference 70 · RL 140', PAD + 232, y + 38, { size: 13, cls: 'pillInk' });
+  svg.text('research / bb21256d · 3 Nov · SFT 377 · preference 70 · RL 140', PAD + 232, y + 38, { size: 13, cls: 'pillInk' });
   svg.text('c2m verify  ✓ 17 files', W - PAD - 18, y + 38, { size: 13, weight: 600, cls: 'pillInk', anchor: 'end' });
   svg.text('Page images: Rural Development Administration, 농업기술길잡이 120 「장미」. Rows and lineage shown as exported.', PAD, H - 22, { size: 12, cls: 'mut' });
   return svg;
@@ -282,7 +293,7 @@ function hero(theme, { width = W, height = 300, still = false } = {}) {
   svg.text('Chaos-to-Model', 44, 128, { size: 50, weight: 'brand', tracking: -0.01 });
   svg.text('Private documents in.', 46, 176, { size: 21, weight: 500 });
   svg.text('Training data you can trace out.', 46, 204, { size: 21, weight: 500 });
-  svg.text('A local data engine for Apple Silicon · Korean and English', 46, 246, { size: 13.5, cls: 'ink2' });
+  svg.text('A local data engine for Apple Silicon · Korean, English and French', 46, 246, { size: 13.5, cls: 'ink2' });
 
   // The table the fragments settle into.
   const rand = rng(7);
@@ -337,7 +348,7 @@ function hero(theme, { width = W, height = 300, still = false } = {}) {
   return svg;
 }
 
-const FIGURES = { pipeline, timeline, story, hero, 'hero-still': (t) => hero(t, { still: true }) };
+const FIGURES = { pipeline, timeline, story, architecture, hero, 'hero-still': (t) => hero(t, { still: true }) };
 const only = process.argv.slice(2);
 for (const [name, build] of Object.entries(FIGURES)) {
   if (only.length && !only.includes(name)) continue;
