@@ -252,15 +252,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p class="intro">Unsloth ran its PDF Document QA recipe at a pinned Studio commit; NeMo Curator ran its Nemotron-CC recipes at v1.4.0. Every change from the upstream recipes is recorded in the <a href="https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/main/docs/benchmarks.md">full report</a>.</p>
 
       <div class="callouts">
-        <div class="callout"><b>+4.8 pts</b><span>exact-match answers over NeMo Curator, 95% interval +0.2 to +9.4, from 377 training rows against 1,396</span></div>
+        <div class="callout"><b>+5.0 pts</b><span>exact-match answers over NeMo Curator, 95% interval +1.1 to +8.8, from 377 training rows against 1,396</span></div>
         <div class="callout"><b>Pre-registered</b><span>evaluation protocol committed before any run, its hash recorded in the run manifest</span></div>
-        <div class="callout"><b>5 of 6 folds</b><span>scored so far; the rest are reported when they finish, whatever they show</span></div>
+        <div class="callout"><b>6 of 6 folds</b><span>scored and reported, including the one that finished after first publication</span></div>
       </div>
 
       <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/scans-dark.svg"><img src="assets/charts/scans-light.svg" width="880" height="340" loading="lazy" alt="Scanned 310-page guide: c2m 203,577 characters, Unsloth refused, NeMo Curator 309. Hangul on 28 scanned pages: c2m 4,337, Unsloth 162, NeMo Curator 162."></picture></figure>
       <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/structure-dark.svg"><img src="assets/charts/structure-light.svg" width="880" height="512" loading="lazy" alt="Eight Korean PDFs. Table rows kept: 6,727, 4,622, 0. Page-number lines: 164, 1,112, 1,734. Split words per 1,000 Hangul: 0.0, 0.0, 25.7. Replacement characters: 0, 0, 422."></picture></figure>
       <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/datasets-dark.svg"><img src="assets/charts/datasets-light.svg" width="880" height="512" loading="lazy" alt="Questions in the passage's language: 100%, 92.6%, 29.7%. Rephrases in the source language: 100% and 39.1%. Numbers kept: 89% and 57.1%. Abstention examples: 35, 0, 0."></picture></figure>
-      <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/proxy-scores-dark.svg"><img src="assets/charts/proxy-scores-light.svg" width="880" height="452" loading="lazy" alt="Student scores with 95% intervals: contains the answer 64.1%, 61.1%, 61.7%, untuned 74.3%; exact match 46.7%, 43.7%, 41.9%, untuned 27.5%; log-likelihood −0.41, −0.53, −0.24, untuned −1.05."></picture></figure>
+      <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/proxy-scores-dark.svg"><img src="assets/charts/proxy-scores-light.svg" width="880" height="452" loading="lazy" alt="Student scores with 95% intervals: contains the answer 65.3%, 61.4%, 62.4%, untuned 76.7%; exact match 46.0%, 42.6%, 41.1%, untuned 27.2%; log-likelihood −0.39, −0.51, −0.25, untuned −1.06."></picture></figure>
       <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/proxy-diffs-dark.svg"><img src="assets/charts/proxy-diffs-light.svg" width="880" height="552" loading="lazy" alt="Paired differences, c2m minus each baseline, with 95% intervals, for all questions and by question source."></picture></figure>
 
       <div class="honest">

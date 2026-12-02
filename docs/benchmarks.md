@@ -17,11 +17,11 @@ c2m, **Unsloth Data Recipes** and **NVIDIA NeMo Curator** read the same 12 files
 | Words split by a line break, per 1,000 Hangul | **0.0** | **0.0** | 25.7 | 8 Korean PDFs |
 | Text agreement on clean ebooks | reference | 99.9–100% | 99.9–100% | 4 EPUBs |
 | Questions in the passage's language | **100%** | 92.6% | 29.7% | QA sets |
-| Student exact match on unseen works | **46.7%** | 43.7% | 41.9% | 167 questions, 10 works |
-| Student "contains the answer" (primary) | 64.1% | 61.1% | 61.7% | no significant difference |
-| Student answer likelihood, nats/char | −0.41 | −0.53 | **−0.24** | Curator ahead |
+| Student exact match on unseen works | **46.0%** | 42.6% | 41.1% | 202 questions, 12 works |
+| Student "contains the answer" (primary) | 65.3% | 61.4% | 62.4% | no significant difference |
+| Student answer likelihood, nats/char | −0.39 | −0.51 | **−0.25** | Curator ahead |
 
-Bold marks the best value in a row. The last three rows come from a cross-validated evaluation that is still running: 5 of 6 folds and 1 of 3 seeds are done.
+Bold marks the best value in a row. The last three rows come from the cross-validated evaluation in section 5, over all 6 of its folds. Seeds 1 and 2, its robustness check, were not run.
 
 ## Setup
 
@@ -211,15 +211,15 @@ Sections 1 to 4 measure the data. This one asks whether it matters: a small stud
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/proxy-scores-dark.svg">
-  <img alt="Mean scores with 95% intervals over 167 held-out questions." src="../assets/charts/proxy-scores-light.svg" width="880">
+  <img alt="Mean scores with 95% intervals over 202 held-out questions." src="../assets/charts/proxy-scores-light.svg" width="880">
 </picture>
 
 | Student tuned on | Training rows | Contains the answer (primary) | Exact match | Log-likelihood, nats/char | Median reply |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| c2m | 377 | 64.1%<br><sub>58.6 to 69.5</sub> | 46.7%<br><sub>43.6 to 49.8</sub> | −0.41<br><sub>−0.49 to −0.33</sub> | 19 chars |
-| Unsloth | 216 | 61.1%<br><sub>56.6 to 65.6</sub> | 43.7%<br><sub>39.2 to 48.2</sub> | −0.53<br><sub>−0.68 to −0.38</sub> | 22 chars |
-| NeMo Curator | 1,396 | 61.7%<br><sub>54.5 to 68.9</sub> | 41.9%<br><sub>36.7 to 47.2</sub> | −0.24<br><sub>−0.27 to −0.21</sub> | 23 chars |
-| Untuned student | – | 74.3%<br><sub>68.4 to 80.1</sub> | 27.5%<br><sub>21.7 to 33.4</sub> | −1.05<br><sub>−1.29 to −0.82</sub> | 39 chars |
+| c2m | 377 | 65.3%<br><sub>59.9 to 70.8</sub> | 46.0%<br><sub>42.5 to 49.5</sub> | −0.39<br><sub>−0.46 to −0.31</sub> | 19 chars |
+| Unsloth | 216 | 61.4%<br><sub>56.0 to 66.8</sub> | 42.6%<br><sub>38.9 to 46.2</sub> | −0.51<br><sub>−0.63 to −0.39</sub> | 20.5 chars |
+| NeMo Curator | 1,396 | 62.4%<br><sub>56.4 to 68.3</sub> | 41.1%<br><sub>36.4 to 45.8</sub> | −0.25<br><sub>−0.28 to −0.22</sub> | 22 chars |
+| Untuned student | – | 76.7%<br><sub>69.5 to 84.0</sub> | 27.2%<br><sub>22.2 to 32.2</sub> | −1.06<br><sub>−1.26 to −0.86</sub> | 38.5 chars |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/proxy-diffs-dark.svg">
@@ -228,24 +228,24 @@ Sections 1 to 4 measure the data. This one asks whether it matters: a small stud
 
 | Comparison | Questions | Contains | Exact | Log-likelihood |
 | --- | ---: | ---: | ---: | ---: |
-| c2m − Unsloth · All | 167 | +3.0<br><sub>−2.9 to +8.9</sub> | +3.0<br><sub>−0.3 to +6.3</sub> | **+0.12<br><sub>+0.01 to +0.23</sub>** |
-| c2m − Unsloth · Written by c2m | 115 | +5.2<br><sub>−2.5 to +12.9</sub> | **+5.2<br><sub>+1.5 to +9.0</sub>** | **+0.19<br><sub>+0.05 to +0.33</sub>** |
-| c2m − Unsloth · Written by Unsloth | 52 | −1.9<br><sub>−10.9 to +7.1</sub> | −1.9<br><sub>−10.9 to +7.1</sub> | −0.03<br><sub>−0.12 to +0.05</sub> |
-| c2m − NeMo Curator · All | 167 | +2.4<br><sub>−6.9 to +11.7</sub> | **+4.8<br><sub>+0.2 to +9.4</sub>** | **−0.17<br><sub>−0.23 to −0.10</sub>** |
-| c2m − NeMo Curator · Written by c2m | 115 | +5.2<br><sub>−4.9 to +15.3</sub> | **+7.0<br><sub>+3.7 to +10.2</sub>** | −0.06<br><sub>−0.15 to +0.03</sub> |
-| c2m − NeMo Curator · Written by Unsloth | 52 | −3.8<br><sub>−16.7 to +9.0</sub> | 0.0<br><sub>−14.0 to +14.0</sub> | **−0.39<br><sub>−0.57 to −0.22</sub>** |
+| c2m − Unsloth · All | 202 | +4.0<br><sub>−1.5 to +9.4</sub> | +3.5<br><sub>−0.1 to +7.0</sub> | **+0.12<br><sub>+0.03 to +0.21</sub>** |
+| c2m − Unsloth · Written by c2m | 140 | +6.4<br><sub>−0.6 to +13.5</sub> | **+5.7<br><sub>+1.3 to +10.1</sub>** | **+0.19<br><sub>+0.07 to +0.30</sub>** |
+| c2m − Unsloth · Written by Unsloth | 62 | −1.6<br><sub>−9.0 to +5.8</sub> | −1.6<br><sub>−9.0 to +5.8</sub> | −0.02<br><sub>−0.10 to +0.06</sub> |
+| c2m − NeMo Curator · All | 202 | +3.0<br><sub>−4.9 to +10.8</sub> | **+5.0<br><sub>+1.1 to +8.8</sub>** | **−0.14<br><sub>−0.21 to −0.06</sub>** |
+| c2m − NeMo Curator · Written by c2m | 140 | +5.7<br><sub>−2.7 to +14.2</sub> | **+7.1<br><sub>+4.3 to +10.0</sub>** | −0.05<br><sub>−0.12 to +0.02</sub> |
+| c2m − NeMo Curator · Written by Unsloth | 62 | −3.2<br><sub>−14.0 to +7.5</sub> | 0.0<br><sub>−11.5 to +11.5</sub> | **−0.33<br><sub>−0.53 to −0.13</sub>** |
 
 Bold differences have intervals that exclude zero.
 
 **Reading the results**
 
-- On the primary score no tuned set separates from another. The untuned student beats all three because it answers at length: a median of 39 characters, against about 20 after tuning. The length cap does not catch most of those replies.
+- On the primary score no tuned set separates from another. The untuned student beats all three because it answers at length: a median of 38.5 characters, against about 20 after tuning. The length cap does not catch most of those replies.
 - Tuning teaches the short exact answer. Every tuned student beats the untuned one on exact match by 14 to 19 points, and c2m's leads.
 - c2m's lead on exact match is significant against Curator over all questions, and against both baselines on the questions c2m wrote. On Unsloth's questions, no pipeline separates on either answer score.
 - c2m's 140 short-answer rows ask for the same short copied reply as the evaluation. They likely account for part of its exact-match lead; the baselines' recipes have no such rows.
 - Curator's students assign the gold answer the highest likelihood, significantly above c2m over all questions and on Unsloth's. Curator's set has 3.7 times as many rows, at the same number of training steps.
 
-**What is still running.** Fold 6 was stopped for time before any score was viewed; its untuned floor is left out so every row covers the same 167 questions over 10 works. Seeds 1 and 2, the robustness check, run after seed 0 has finished every fold. Both will be added here whatever they show.
+**Fold 6 and the seeds.** When the first five folds were published on 4 November 2026, fold 6 had been stopped for time. It was resumed at the same commit, with the same settings on the same Mac, and finished on 4 November, after that publication. It was added here on 1 December 2026 with the same calculation, which reproduces the published five-fold figures exactly. It moved each number a little and changed no conclusion; [the five-fold version](https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/cc826a663223e32711c93a79d31318acbce75968/docs/benchmarks.md#5-what-a-small-model-learns) stays in the history. Seeds 1 and 2, the robustness check, were not run. The [protocol's second version](protocol/c2m.folds-2.md) changed only when and where students could train, not what they measure, and no result here used it: every one is a `c2m.folds/1` measurement.
 
 **The earlier single split.** Before the protocol, a first comparison on November 3, 2026 held out one split: 21 questions from 2 works, same student and settings. The protocol requires reporting it. Its c2m export predates the short-answer rows, and **Unsloth's student won on exact match**. With only 2 works the intervals are optimistic, which is why the cross-validated protocol replaced it. NeMo Curator was not run on that split.
 

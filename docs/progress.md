@@ -71,12 +71,12 @@ All three show real output from the engine on real documents, and none simulates
 | Nov 3 | Unsloth and NeMo Curator baselines and their comparisons; signed research export; the first single-split evaluation. |
 | Nov 3 | Cross-validation protocol committed, then the runs started. |
 | Nov 3–4 | Figures stage: pictures, charts and diagrams become text, tested end to end. |
-| Nov 4 | 5 of 6 folds scored. |
+| Nov 4 | Benchmark published with 5 of 6 folds scored; the sixth finished after publication. |
 | Nov 5 | Linux checks pass on a GPU pod; a learned quality score; question variants; vetting; decontamination at export; the generator and judge served on a rented GPU machine. |
 | Nov 6 | Reasoning recipes; a second question writer. |
 | Nov 29 | Search across every passage; CI on Linux for every push. |
 | Nov 30 | `c2m make`: a folder to a verified dataset in one command. |
-| Dec 1 | `c2m make` hardened after review. |
+| Dec 1 | `c2m make` hardened after review; the benchmark's sixth fold added to the report. |
 
 ## Next, as of November 4, 2026
 

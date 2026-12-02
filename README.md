@@ -120,19 +120,19 @@ In the benchmark published on 4 November 2026, three pipelines read the same 12 
 
 ### Does the data teach a model more?
 
-A small student is tuned on each pipeline's set and asked about works it never saw, under a [protocol committed before any run](docs/protocol/c2m.folds-1.md). Results as published on 4 November 2026, from five of the test's six folds:
+A small student is tuned on each pipeline's set and asked about works it never saw, under a [protocol committed before any run](docs/protocol/c2m.folds-1.md). Results over all six of the test's folds:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/proxy-scores-dark.svg">
-  <img alt="Mean scores with 95% intervals over 167 held-out questions. Contains the answer: c2m 64.1%, Unsloth 61.1%, NeMo Curator 61.7%, untuned 74.3%. Exact match: 46.7%, 43.7%, 41.9%, 27.5%. Log-likelihood: -0.41, -0.53, -0.24, -1.05." src="assets/charts/proxy-scores-light.svg" width="880">
+  <img alt="Mean scores with 95% intervals over 202 held-out questions. Contains the answer: c2m 65.3%, Unsloth 61.4%, NeMo Curator 62.4%, untuned 76.7%. Exact match: 46.0%, 42.6%, 41.1%, 27.2%. Log-likelihood: -0.39, -0.51, -0.25, -1.06." src="assets/charts/proxy-scores-light.svg" width="880">
 </picture>
 
-- **Exact match:** the c2m-tuned student gives the exact answer most often, and the gap over NeMo Curator is outside the noise (**+4.8 points**, 95% interval +0.2 to +9.4). It did so from **377 rows against Curator's 1,396**.
-- **Against Unsloth,** c2m leads on answer likelihood over all questions, and on exact match for the questions c2m wrote (**+5.2 points**, +1.5 to +9.0). Over all questions its exact-match lead (+3.0) is within the noise.
+- **Exact match:** the c2m-tuned student gives the exact answer most often, and the gap over NeMo Curator is outside the noise (**+5.0 points**, 95% interval +1.1 to +8.8). It did so from **377 rows against Curator's 1,396**.
+- **Against Unsloth,** c2m leads on answer likelihood over all questions, and on exact match for the questions c2m wrote (**+5.7 points**, +1.3 to +10.1). Over all questions its exact-match lead (+3.5) is within the noise.
 - **The primary score, "contains the answer", does not separate the three sets.** The untuned student scores highest on it because it answers at length; tuning teaches all three students to answer briefly.
 - **NeMo Curator's students give the gold answer the highest likelihood**, clearly ahead of c2m on that score.
 - **Format matters.** c2m's set includes 140 short-answer rows that ask for the same short copied reply as the evaluation; the baselines have none. An earlier single split (21 questions, 2 works), run before c2m added those rows, favoured Unsloth on exact match. Both are in the report.
-- **Not added yet:** fold 6 of 6, which was scored on 4 November. Seeds 1 and 2 of the robustness check were not run.
+- **Fold 6 of 6** finished on 4 November, after the first five were published, and was added on 1 December 2026. It moved each number a little and changed no conclusion. Seeds 1 and 2 of the robustness check were not run.
 
 The paired differences, per question source, are in [the full report](docs/benchmarks.md#5-what-a-small-model-learns).
 
@@ -150,7 +150,7 @@ The paired differences, per question source, are in [the full report](docs/bench
 | **Languages tested** | Korean, English, French |
 | **Outputs** | Pretraining text and the lessons written from it; SFT, preference and RL sets; test sets for evaluation; optional token shards. Parquet with dataset cards, lineage and a signed manifest. |
 | **Runs on** | An Apple Silicon Mac; the writing and judging models can also run on a rented GPU machine. On Linux the tests pass on CPU, but no whole folder has been run on Linux, with or without an NVIDIA GPU. |
-| **Evaluation** | Proxy student on held-out works; a cross-validated benchmark against two public recipes, published for 5 of its 6 folds. |
+| **Evaluation** | Proxy student on held-out works; a cross-validated benchmark against two public recipes, published for all 6 of its folds. |
 | **Still by hand** | Telling `c2m make` how to start your models; recording the rights you hold in each document before a public export; settling pages the readers disagree on; labelling question-and-answer pairs by hand (at least 200, and 50 in each language) until the judge agrees with people well enough to filter an export; a language where it does not is exported unjudged. |
 | **Next** | Rows that carry page images, starting with a count of the pages that qualify. Today every row is text. |
 

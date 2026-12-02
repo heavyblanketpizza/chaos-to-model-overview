@@ -279,7 +279,7 @@ function proxyScores(theme) {
   const svg = new Svg(W, H, {
     title: 'What a small model learns from each set',
     desc:
-      'Mean score with 95% interval, clustered by work, over 167 held-out questions. ' +
+      'Mean score with 95% interval, clustered by work, over 202 held-out questions. ' +
       PROXY_ROWS.map((r) => `${r.label}: contains ${(P[r.key].contains.mean * 100).toFixed(1)}%, exact ${(P[r.key].exact.mean * 100).toFixed(1)}%, log-likelihood ${P[r.key].loglik.mean.toFixed(2)} nats per character`).join('; ') +
       '. Contains is the pre-registered primary score.',
     css: css(theme),
@@ -289,7 +289,7 @@ function proxyScores(theme) {
     title: 'What a small model learns from each set',
     sub: [
       'A Gemma 4 E2B student is LoRA-tuned on each set for the same 300 steps, then answers questions about',
-      'works it never saw: 167 questions over 10 held-out works. Dots are means; lines are 95% intervals.',
+      'works it never saw: 202 questions over 12 held-out works. Dots are means; lines are 95% intervals.',
     ],
     legend: false,
   });
@@ -339,8 +339,8 @@ function proxyScores(theme) {
     });
   });
   footer(svg, [
-    'The untuned student answers at length (median 39 characters against 19 for c2m), so "contains" favours it; tuning teaches',
-    'the short exact reply. Seed 0, folds 1-5 of 6. Protocol c2m.folds/1, committed before the runs. Data: data/benchmarks/proxy-folds.json',
+    'The untuned student answers at length (median 38.5 characters against 19 for c2m), so "contains" favours it; tuning teaches',
+    'the short exact reply. Seed 0, all 6 folds. Protocol c2m.folds/1, committed before the runs. Data: data/benchmarks/proxy-folds.json',
   ]);
   return svg;
 }
@@ -430,7 +430,7 @@ function proxyDiffs(theme) {
     }
   });
   footer(svg, [
-    'Intervals are clustered by work (10 works). Seed 0, folds 1-5 of 6; folds and seeds still to run are reported when they finish.',
+    'Intervals are clustered by work (12 works). Seed 0, all 6 folds; seeds 1 and 2 were not run.',
     'Data: data/benchmarks/proxy-folds.json · Protocol: docs/protocol/c2m.folds-1.md',
   ]);
   return svg;
