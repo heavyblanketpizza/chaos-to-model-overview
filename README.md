@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-dark.svg">
-  <img alt="Chaos-to-Model. Private documents in. Training data you can trace out." src="assets/brand/hero-light.svg" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-dark.png">
+  <img alt="CHAOS to MODEL. Messy documents in. Model-ready datasets out. Every row has a way back. The word CHAOS is printed across a pile of messy papers. Beside it, a page from an 1895 French book shows the boxes c2m found on it. A line runs from the number 1789 on that page, through a tangle, to a tag that reads: the way back, 1789, box 115,206 to 398,250, page 1, signed." src="assets/brand/hero-light.png" width="880">
 </picture>
 
 <p align="center">
@@ -201,4 +201,4 @@ c2m is in a private pilot. If you have documents you need to train on and cannot
 
 ---
 
-<sub>Built by Juha Chung at <a href="https://www.westofthesun.com">West of the Sun</a> (태양의서쪽), Korea. Rose and agricultural guide pages: Rural Development Administration (농촌진흥청), 농업기술길잡이 series, shown for comparison. Ebooks: Project Gutenberg. © 2026 West of the Sun.</sub>
+<sub>Built by Juha Chung at <a href="https://www.westofthesun.com">West of the Sun</a> (태양의서쪽), Korea. Rose and agricultural guide pages: Rural Development Administration (농촌진흥청), 농업기술길잡이 series, shown for comparison. Ebooks: Project Gutenberg. The page at the top is page 1 of <i>Contes pour les bibliophiles</i> by Octave Uzanne and Albert Robida (Paris, 1895), as c2m read it: the boxes are regions it found on the scan, the tag gives the page and box it recorded for the heading with 1789, and the export holding that row is signed and verifies. © 2026 West of the Sun.</sub>
