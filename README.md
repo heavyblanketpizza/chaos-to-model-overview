@@ -4,6 +4,8 @@
 </picture>
 
 <p align="center">
+  <a href="https://github.com/heavyblanketpizza/chaos-to-model"><b>Apache-2.0 source code</b></a>
+  &nbsp;·&nbsp;
   <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/"><b>Watch the demos</b></a>
   &nbsp;·&nbsp;
   <a href="docs/how-it-works.md"><b>How it works</b></a>
@@ -15,11 +17,11 @@
   <a href="#questions"><b>FAQ</b></a>
 </p>
 
-**Chaos-to-Model** (`c2m`) turns a folder of PDFs, scans, EPUB ebooks, modern office files and saved web pages into training data, on a machine you control. Every row it exports keeps its source file, its place in that file (for a PDF or scan, the page and, where known, the box on it), and each step and model that touched it. You can trace a generated answer back to the passage it came from.
+**Chaos-to-Model** (`c2m`) turns messy folders of PDFs, scans, EPUB ebooks, office files, saved web pages, Markdown, plain text, LaTeX, and raster images into training data for text and vision models. It supports 16 formats and runs on hardware you control. Every exported row records its source file hash, its location in that file, and every step and model that touched it. On a PDF or scan, that location is the page and bounding box. You can trace any generated answer back to the exact passage or crop it came from.
 
-**The goal is one command: a folder in, a finished dataset out, nothing to do by hand in between.** Since 30 November 2026 one command, `c2m make FOLDER`, runs the whole path. What it still needs from a person is listed under [Progress](#progress).
+Since 30 November 2026, `c2m make FOLDER` runs the full path in one command inside the Signal Deck terminal view. Remaining manual steps are listed under [Progress](#progress).
 
-This repository is the public overview: the idea, the demos, how the work is going, and how c2m compares with **Unsloth Data Recipes** and **NVIDIA NeMo Curator** on the same files. The engine itself is private while it is in pilot; to ask for access, see [Questions](#questions).
+The engine source code is open under Apache-2.0 at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model). This repository holds the demos, concept animations, build history, and the 4 November 2026 text-only benchmark against Unsloth Data Recipes and NVIDIA NeMo Curator.
 
 ## Watch it run
 
@@ -27,7 +29,7 @@ This repository is the public overview: the idea, the demos, how the work is goi
   <img alt="Terminal recording: c2m parses a two-page Korean scan, opens the extracted table beside its source page, compares three pipelines on the same file, and verifies a signed export." src="assets/films/live-session.gif" width="880">
 </a>
 
-<sub>A terminal session recorded in early November 2026, shown at 2×, in a demo console that drives the real engine. The parse, the table, its source box and the signature check are live output; the recipe comparison reads the recorded benchmark runs. Narrated version and full-length films on the <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/">demo page</a>.</sub>
+<sub>A terminal session recorded in early November 2026, shown at 2x, in a demo console that drives the real engine. The parse, the table, its source box, and the signature check are live output. The recipe comparison reads the recorded benchmark runs. For the December 2026 Signal Deck and Four-Act Cassette Deck terminal recording, see the <a href="https://github.com/heavyblanketpizza/chaos-to-model#watch-it-run">engine repository</a>. Full-length narrated films live on the <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/">demo page</a>.</sub>
 
 ## At a glance
 
@@ -36,7 +38,7 @@ This repository is the public overview: the idea, the demos, how the work is goi
   <img alt="A scanned 310-page guide: c2m extracted 203,577 characters, Unsloth refused the upload, NeMo Curator extracted 309. On 28 scanned pages c2m read 4,337 Korean characters against 162 for each baseline. In 8 Korean PDFs c2m kept 6,727 table rows against 4,622 and 0. All of c2m's generated questions are in the passage's language, against 92.6% and 29.7%." src="assets/charts/kpis-light.svg" width="880">
 </picture>
 
-<sub>From the benchmark published on 4 November 2026. Same 12 files for every pipeline, matched by SHA-256: eight Korean agricultural guides and four Project Gutenberg books. Same local teacher model. Counts describe extracted output, not accuracy. Unsloth ran with its default OCR settings, which allow 20 scanned pages in one upload; the guide needed 37, so its upload was refused. NeMo Curator's GPU PDF parser was not run: a plain text-layer reader stood in for it, so Curator's first three cards show that reader's output. Setup, caveats and every number: <a href="docs/benchmarks.md">docs/benchmarks.md</a>.</sub>
+<sub>These counts come from the text-only benchmark published on 4 November 2026. Every pipeline ran on the same 12 files, matched by SHA-256. The corpus holds eight Korean agricultural guides and four Project Gutenberg books, and every pipeline used the same local teacher model. Counts describe extracted output, not accuracy. Unsloth ran with its default OCR settings, which cap uploads at 20 scanned pages, so it refused the 37 scanned pages in the rose guide. NeMo Curator's GPU PDF parser was not run. A plain text-layer reader stood in for it, so Curator's first three cards show that reader's output. Setup, caveats, and raw numbers live in <a href="docs/benchmarks.md">docs/benchmarks.md</a>.</sub>
 
 ## Why this exists
 
@@ -47,7 +49,7 @@ Open-weight models are easy to get. Training data made from a team's own documen
 - Two editions of one book land on both sides of the train/test split, and the evaluation looks better than it is.
 - Nobody can say which page a bad training example came from, or whether the dataset taught the model anything.
 
-c2m makes that path one local workflow: read each document, tables and scans included, apply the team's rules about what may be used, keep a trace for every row, and measure what the result teaches a model.
+c2m makes that path one local workflow. It reads each document, including tables and scans, crops pages and figures for vision runs, applies your rules about what may be used, stamps a source trail onto every row, and measures what the result teaches a model.
 
 ## How it works
 
@@ -70,7 +72,7 @@ c2m makes that path one local workflow: read each document, tables and scans inc
   <tr>
     <td width="50%" valign="top">
       <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/#concept"><img alt="Animation: layered deduplication with exact, near-duplicate and semantic filters." src="assets/clips/05-deduplication.gif"></a>
-      <br><b>Layered deduplication.</b> Exact and near-duplicate layers <code>shipped</code>; the semantic layer it shows <code>not built</code>
+      <br><b>Layered deduplication.</b> Exact and near-duplicate layers are <code>shipped</code>. Semantic deduplication is <code>not built</code>, while embedding checks run for test-leak detection.
     </td>
     <td width="50%" valign="top">
       <a href="https://heavyblanketpizza.github.io/chaos-to-model-overview/#concept"><img alt="Animation: grounded synthesis from document chunks into SFT and preference datasets." src="assets/clips/09-sft-synthesis.gif"></a>
@@ -81,14 +83,14 @@ c2m makes that path one local workflow: read each document, tables and scans inc
 
 All eleven concept animations, each marked shipped, planned or not built, are in [docs/how-it-works.md](docs/how-it-works.md).
 
-### Architecture: built and planned
+### Architecture on 1 December 2026
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/architecture-dark.svg">
   <img alt="The architecture on 1 December 2026. Solid boxes are built, dashed boxes are planned, and grey struck-through items were sketched earlier and not built. Control plane: the runner is c2m make and c2m run, not Prefect or Dagster; the store is Lance and DuckDB with a search index, not Postgres; compute is a Mac, with a Runpod GPU machine for the writing and judging models, running open models, not Ray or Spark. Data plane: PDF and EPUB, Office and HTML, and text and image files, but not audio or video, go through extract and parse with vision-model readers into a canonical representation that keeps each row's place in its file, then normalize, with an opt-in quality score, and layered deduplication; repeating top works was not built. Synthesize writes in each language, with reasoning recipes; validate runs checks and a judge; student checks were not built. Out come datasets and sidecars: a corpus with lessons, an SFT set, preference and RL sets, and test sets; delta pairs for KTO and a steering builder were not built. Eval runs the proxy loop, without DPO arms, and every export is a signed bundle. Next: count the pages that qualify, then page-to-Markdown rows, and later questions asked on page images." src="assets/charts/architecture-light.svg" width="880">
 </picture>
 
-<sub>Solid boxes are built and dashed boxes are planned, as of 1 December 2026; struck-out grey labels were sketched earlier and are not built. Postgres, a cluster stack and the steering-vector builder were dropped: Lance and DuckDB do the store's work, a cluster is the wrong size for one Mac, and steering vectors lost to plain prompting in controlled tests. Prefect or Dagster, audio and video, and four items this drawing showed as planned on 5 November (repeating the best works, checks by the student model, delta pairs for KTO and DPO training arms) are not built and have no date.</sub>
+<sub>Historical snapshot drawn on 1 December 2026. Solid boxes were built on that date, dashed boxes were planned, and struck-out grey labels were dropped or unbuilt. Later December 2026 releases shipped six vision recipes, signed vision exports, text and image decontamination, and the Signal Deck TUI. See the current architecture diagram in <a href="https://github.com/heavyblanketpizza/chaos-to-model#under-the-hood">heavyblanketpizza/chaos-to-model</a>.</sub>
 
 ## Follow one number
 
@@ -101,7 +103,7 @@ Every exported row keeps the hash of its source file, its place in that file, an
 
 ## Benchmarks
 
-In the benchmark published on 4 November 2026, three pipelines read the same 12 files and generated training sets with the same local teacher, `Qwen3.8-27B` (4-bit, MLX). Unsloth ran its **PDF Document QA** recipe at a pinned Studio commit. NeMo Curator ran its **Nemotron-CC** recipes (DiverseQA and Wikipedia-style rephrasing) at v1.4.0. Every change from the upstream recipes is listed in [the report](docs/benchmarks.md#how-the-baselines-were-run).
+In the text-only benchmark published on 4 November 2026, three pipelines read the same 12 files and generated training sets with the same local teacher, `Qwen3.8-27B` (4-bit, MLX). Unsloth ran its **PDF Document QA** recipe at a pinned Studio commit. NeMo Curator ran its **Nemotron-CC** recipes (DiverseQA and Wikipedia-style rephrasing) at v1.4.0. Every change from the upstream recipes is listed in [the report](docs/benchmarks.md#how-the-baselines-were-run).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/scans-dark.svg">
@@ -143,27 +145,30 @@ The paired differences, per question source, are in [the full report](docs/bench
   <img alt="Timeline from the first commit on 7 October 2026 to one command, c2m make, on 30 November and its hardening after review on 1 December 2026. Next: count the pages that qualify, then rows with page images." src="assets/charts/timeline-light.svg" width="880">
 </picture>
 
-| | Status on 1 December 2026 |
-| --- | --- |
-| **Engine** | Local Python library and CLI, about 30,000 lines, with about 1,400 tests. Finished work is saved as it goes: stop a run with Ctrl-C and the next run carries on where it stopped; after a crash, at most about 30 seconds of finished work is done again. One command, `c2m make FOLDER`, runs everything from reading the files to a verified export. |
-| **Formats** | PDFs (text and scanned), EPUB, modern Office and OpenDocument files, web pages, Markdown, LaTeX, plain text, and images read as scanned pages. Figures and charts become text. |
-| **Languages tested** | Korean, English, French |
-| **Outputs** | Pretraining text and the lessons written from it; SFT, preference and RL sets; test sets for evaluation; optional token shards. Parquet with dataset cards, lineage and a signed manifest. |
-| **Runs on** | An Apple Silicon Mac; the writing and judging models can also run on a rented GPU machine. On Linux the tests pass on CPU, but no whole folder has been run on Linux, with or without an NVIDIA GPU. |
-| **Evaluation** | Proxy student on held-out works; a cross-validated benchmark against two public recipes, published for all 6 of its folds. |
-| **Still by hand** | Telling `c2m make` how to start your models; recording the rights you hold in each document before a public export; settling pages the readers disagree on; labelling question-and-answer pairs by hand (at least 200, and 50 in each language) until the judge agrees with people well enough to filter an export; a language where it does not is exported unjudged. |
-| **Next** | Rows that carry page images, starting with a count of the pages that qualify. Today every row is text. |
+<sub>This diagram tracks milestones from 7 October through 1 December 2026. The table below and the <a href="docs/progress.md#build-log">build log</a> cover the December 2026 multimodal, Signal Deck TUI, and public-release milestones.</sub>
 
-The status of 4 November 2026, item by item, and the build log: [docs/progress.md](docs/progress.md).
+| | Status on 16 December 2026 |
+| --- | --- |
+| **Repository** | Public under Apache-2.0 at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model) at commit `38a2799`. |
+| **Engine** | Local Python library and CLI with 60,472 lines of Python under `src/chaos_to_model` and 2,504 collected tests. One command, `c2m make FOLDER`, runs ingest through signed export inside the live Signal Deck and Four-Act Cassette Deck terminal view, with `c2m show -i` row inspection and the `c2m verify` audit console. Finished work saves as it goes, so a rerun resumes after Ctrl-C and a hard crash loses at most 30 seconds of work. |
+| **Formats** | 16 formats parsed on macOS inside a sandbox. Supported inputs are digital and scanned PDF, EPUB, `DOCX`, `PPTX`, `XLSX`, `ODT`, `ODP`, `ODS`, `HTML`, Markdown, plain text, LaTeX, `PNG`, `JPEG`, `TIFF`, and `WebP`. Hard scans go to PaddleOCR-VL and GLM-OCR. `c2m` crops pages and figures for vision runs and can also describe them as text. |
+| **Languages tested** | Korean, English, and French. |
+| **Recipes and outputs** | Seven text recipes run by default. Six vision recipes, `interleaved_qa`, `cross_modal_bridge`, `visual_solve`, `figure_to_code`, `visual_ground`, and `contrastive_abstain`, are ready to turn on in `c2m.toml`. Exports include pretraining text and lessons, text and vision SFT, preference, and RL sets, optional token shards, `assets/` crops and page images for vision runs, dataset cards, disclosures, text and image decontamination reports, and ECDSA P-256 signed manifests. Vision exports pack directly for `mlx-vlm`, `trl`, `verl`, and `openai`. |
+| **Runs on** | Apple Silicon Mac with MLX, plus rented RunPod Linux GPU pods for writing, vetting, and grading with Gemma 4 and Qwen4. On Linux, the test suite passes on CPU, and synthesis, grading, and export run on GPU pods. Full-folder runs of ingest, read, and clean on Linux remain unproven. |
+| **Evaluation** | Text proxy student via `c2m proxy` on held-out works, vision proxy comparison arms via `c2m proxy-arms` for figure-crop, caption-only, and full-page exports, and the 4 November 2026 text-only cross-validated benchmark across all 6 folds. |
+| **Still by hand** | Configuring model server commands in `c2m.toml`, setting document rights with `c2m rights set` before a public export, resolving OCR disagreements with `c2m review`, and calibrating the LLM judge with `c2m calibrate`. A judge filters an export only after you label at least 200 pairs overall and 50 per language, and uncalibrated languages export unjudged. |
+| **Next** | Prove full-folder ingest, read, and clean on Linux, and complete human calibration of the LLM judge so its verdicts can filter exports. |
+
+For the full build log and the historical 4 November 2026 snapshot, see [docs/progress.md](docs/progress.md).
 
 ## What is public here
 
-| In this repository | Kept private |
-| --- | --- |
-| The idea, the demos and the concept animations | Engine source code |
-| Benchmark results as JSON and CSV in [`data/`](data/benchmarks) | Prompts, checks and thresholds |
-| The evaluation protocol, byte for byte as committed | Configuration and model settings |
-| The code that draws every chart and diagram, in [`tools/`](tools) | Customer and pilot documents |
+| In [`chaos-to-model`](https://github.com/heavyblanketpizza/chaos-to-model), Apache-2.0 | In this overview repository | Kept private |
+| --- | --- | --- |
+| Engine source code, CLI, and Signal Deck TUI | Demos, films, and concept animations | 4 November 2026 benchmark comparison scripts |
+| Text and vision synthesis recipes, vetting, and judging code | Benchmark results as JSON and CSV in [`data/`](data/benchmarks) | User and customer documents |
+| `c2m.toml` templates, Linux GPU overlay, and sidecar server scripts | Pre-registered evaluation protocols in [`docs/protocol/`](docs/protocol) | |
+| 2,504 unit and integration tests | Chart and figure generators in [`tools/`](tools) | |
 
 Every benchmark chart is drawn from the files in `data/` by `tools/`, which also draws the banner and the diagrams; none of them is drawn by hand.
 
@@ -178,7 +183,7 @@ Parsing, OCR, generation, judging and training run on your Mac, with open-weight
 <details>
 <summary><b>What does it run on?</b></summary>
 
-An Apple Silicon Mac; the writing and judging models can also run on a rented GPU machine. On Linux the tests pass on CPU, but no whole folder has been run on Linux, with or without an NVIDIA GPU. The benchmark and the films were made on one M3 Max.
+An Apple Silicon Mac with MLX, plus rented RunPod Linux GPU pods for synthesis, vetting, grading, and export with Gemma 4 and Qwen4. On Linux, the test suite passes on CPU, while full-folder runs of ingest, read, and clean on Linux are still unproven. The 4 November 2026 benchmark and the films in this repository were made on one M3 Max.
 </details>
 
 <details>
@@ -196,7 +201,7 @@ Korean documents are where extraction mistakes are easiest to see and most expen
 <details>
 <summary><b>How do I try it?</b></summary>
 
-c2m is in a private pilot. If you have documents you need to train on and cannot upload, open an issue or get in touch through <a href="https://www.westofthesun.com">westofthesun.com</a>.
+`c2m` is open source under Apache-2.0 at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model). It needs Python 3.13+ and `uv`. Clone the engine repository, run `uv sync --frozen`, activate `.venv`, and run `c2m make ~/Downloads` inside an empty workspace folder. Setup steps, model server guides for Apple Silicon MLX and RunPod Linux GPU pods, and the command reference live in the [engine README](https://github.com/heavyblanketpizza/chaos-to-model#run-it).
 </details>
 
 ---

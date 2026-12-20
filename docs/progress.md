@@ -2,16 +2,18 @@
 
 # Progress
 
-The timeline runs to 1 December 2026. The tables below it give the status of 4 November 2026, and the build log runs to 1 December; the status of 1 December 2026 is in the [README](../README.md#progress).
+The engine source code is open under Apache-2.0 at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model). The build log and current counts below run through 16 December 2026 at commit `38a2799`, matching the status table in the [README](../README.md#progress). The timeline figure and the dated 4 November 2026 sections remain as historical snapshots.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/timeline-dark.svg">
   <img alt="Timeline from the first commit on 7 October 2026 to one command, c2m make, on 30 November and its hardening after review on 1 December 2026. Next: count the pages that qualify, then rows with page images." src="../assets/charts/timeline-light.svg" width="880">
 </picture>
 
+<sub>This figure tracks milestones from 7 October through 1 December 2026. The December 2026 multimodal, Signal Deck TUI, and Apache-2.0 release milestones are recorded in the build log below.</sub>
+
 ## Demo films
 
-All three show real output from the engine on real documents, and none simulates a pipeline event. Where a film uses a concept animation or a viewer built for the film, its caption says so.
+All three show real output from the engine on real documents, and none simulates a pipeline event. Where a film uses a concept animation or a viewer built for the film, its caption says so. For the December 2026 Signal Deck and Four-Act Cassette Deck terminal recording, see [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model#watch-it-run).
 
 <table>
   <tr>
@@ -33,7 +35,9 @@ All three show real output from the engine on real documents, and none simulates
   </tr>
 </table>
 
-## What existed on November 4, 2026
+## Historical snapshot from November 4, 2026
+
+This table preserves the pre-release status recorded on 4 November 2026. For the current public release as of 16 December 2026, see the [README](../README.md#progress) and the tables below.
 
 | Area | Shipped | In progress | Roadmap |
 | --- | --- | --- | --- |
@@ -48,15 +52,16 @@ All three show real output from the engine on real documents, and none simulates
 
 ## By the numbers
 
-| | November 4, 2026 |
-| --- | --- |
-| First commit | October 7, 2026 |
-| Commits | 36 |
-| Engine | about 25,500 lines of Python |
-| Tests | about 1,050, plus integration suites against the live readers and model servers |
-| Benchmark corpus | 12 files, 2,018 PDF pages, 3.28 million characters in Korean, English and French |
-| Benchmark runs | 2 public recipes reproduced; 15 of 18 seed-0 training runs scored |
-| Hardware | one M3 Max |
+| | November 4, 2026, historical | December 16, 2026, commit `38a2799` |
+| --- | --- | --- |
+| First commit | October 7, 2026 | October 7, 2026 |
+| Release status | Private development, 36 commits | Public Apache-2.0 repository at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model) |
+| Engine | about 25,500 lines of Python | 60,472 lines of Python under `src/chaos_to_model` |
+| Tests | about 1,050, plus integration suites against the live readers and model servers | 2,504 collected tests, plus Docling and live model-server integration suites |
+| Formats | PDF, EPUB, office files, web pages | 16 formats: digital and scanned PDF, EPUB, `DOCX`, `PPTX`, `XLSX`, `ODT`, `ODP`, `ODS`, `HTML`, Markdown, plain text, LaTeX, `PNG`, `JPEG`, `TIFF`, and `WebP` |
+| Synthesis recipes | Text recipes | 7 text recipes on by default and 6 vision recipes ready in `c2m.toml` |
+| Benchmark corpus, November 4, 2026, text-only | 12 files, 2,018 PDF pages, 3.28 million characters in Korean, English, and French | Unchanged, with all 6 seed-0 folds scored on text-only data |
+| Hardware | one M3 Max | Apple Silicon Mac with MLX, plus rented RunPod Linux GPU pods for synthesis, vetting, grading, and export |
 
 ## Build log
 
@@ -77,12 +82,18 @@ All three show real output from the engine on real documents, and none simulates
 | Nov 29 | Search across every passage; CI on Linux for every push. |
 | Nov 30 | `c2m make`: a folder to a verified dataset in one command. |
 | Dec 1 | `c2m make` hardened after review; the benchmark's sixth fold added to the report. |
+| Dec 11 | Initial public release of [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model) under Apache-2.0. The release shipped the multimodal pipeline across 16 input formats, six built-in vision recipes (`interleaved_qa`, `cross_modal_bridge`, `visual_solve`, `figure_to_code`, `visual_ground`, and `contrastive_abstain`), signed vision exports for `mlx-vlm`, `trl`, `verl`, and `openai`, `c2m proxy-arms`, and text and image decontamination. |
+| Dec 14 | Canonical Apache-2.0 license text committed. Live Cassette Deck terminal UI and pipeline telemetry added. |
+| Dec 15 | Signal Deck TUI upgraded with the Four-Act Cassette Deck, inline scan previews in `c2m show -i`, and the `c2m verify` audit console. |
+| Dec 16 | Public repository at commit `38a2799` with 60,472 lines of Python under `src/chaos_to_model` and 2,504 collected tests. |
 
-## Next, as of November 4, 2026
+## Historical priorities from November 4, 2026
 
 1. **Finish the benchmark.** Fold 6, then seeds 1 and 2. Results go into [the report](benchmarks.md) whatever they show.
 2. **Calibrate the judge.** Label a sample by hand so the LLM judge's verdicts can be trusted in exports.
 3. **Run an external pilot** on a team's own documents, on their own machine, and measure the preparation time it saves and what their model learns.
+
+**Status on 16 December 2026.** Fold 6 finished on 4 November and joined the report on 1 December, while seeds 1 and 2 remain unrun. The engine opened publicly under Apache-2.0 on 11 December instead of staying in a closed pilot. Human calibration of the LLM judge remains open, and full-folder ingest, read, and clean on Linux remains unproven.
 
 ---
 
