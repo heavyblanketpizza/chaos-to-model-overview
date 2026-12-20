@@ -2,7 +2,7 @@
 
 # Benchmarks
 
-c2m, **Unsloth Data Recipes** and **NVIDIA NeMo Curator** read the same 12 files and generated training sets with the same local teacher model. This page reports what each pipeline extracted, what it wrote, and what a small model learned from it, including the results that do not favour c2m.
+c2m, **Unsloth Data Recipes** and **NVIDIA NeMo Curator** read the same 12 files and generated training sets with the same local teacher model. This page reports what each pipeline extracted, what it wrote, and what a small model learned from it, including the results that do not favour c2m. This benchmark was published on 4 November 2026 and evaluates text-only datasets produced before the December 2026 vision recipes and Apache-2.0 release at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model).
 
 **Contents:** [Summary](#summary) · [Setup](#setup) · [1. Scanned pages](#1-reading-scanned-pages) · [2. Structure](#2-keeping-structure) · [3. Clean-text controls](#3-clean-text-controls) · [4. Training sets](#4-what-each-pipeline-wrote) · [5. Model evaluation](#5-what-a-small-model-learns) · [Limits](#what-these-results-do-not-show) · [Data](#data-and-charts)
 
@@ -271,4 +271,4 @@ Unsloth minus c2m on exact match: **+9.5 points** (95% interval +6.9 to +12.2, c
 - [`parsing.json`](../data/benchmarks/parsing.json), [`datasets.json`](../data/benchmarks/datasets.json), [`proxy-folds.json`](../data/benchmarks/proxy-folds.json), [`corpus.json`](../data/benchmarks/corpus.json): every number on this page, copied from the comparison harness's reports with local paths removed.
 - [`tools/`](../tools): the code that draws each chart from those files.
 
-The comparison harness and c2m itself are private. The run manifests record the c2m commit (`8dfdfe2`, clean tree), the export (`bb21256d`) and the SHA-256 of every input file.
+The c2m engine is now public under Apache-2.0 at [heavyblanketpizza/chaos-to-model](https://github.com/heavyblanketpizza/chaos-to-model). The benchmark comparison runner remains private. The run manifests record the pre-release c2m commit (`8dfdfe2`, clean tree), the text-only export (`bb21256d`), and the SHA-256 of every input file.

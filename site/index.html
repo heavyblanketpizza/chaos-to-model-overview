@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chaos-to-Model</title>
-<meta name="description" content="A local data engine for Apple Silicon that turns private documents into training data you can trace back to the page. Demos, concept animations and benchmarks against Unsloth Data Recipes and NeMo Curator.">
+<meta name="description" content="An open-source Apache-2.0 local data engine that turns folders of messy documents into text and vision training data you can trace back to the page. Demos, concept animations, and benchmarks against Unsloth Data Recipes and NeMo Curator.">
 <meta property="og:title" content="Chaos-to-Model">
-<meta property="og:description" content="Private documents in. Training data you can trace out. Demos and benchmarks against Unsloth Data Recipes and NeMo Curator.">
+<meta property="og:description" content="Your documents in. Traceable text and vision training data out. Open-source Apache-2.0 engine, demos, and benchmarks against Unsloth Data Recipes and NeMo Curator.">
 <meta property="og:image" content="https://heavyblanketpizza.github.io/chaos-to-model-overview/assets/brand/social.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,18 +157,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#demos">Demos</a>
       <a href="#concept">Concept</a>
       <a href="#results">Results</a>
-      <a class="cta" href="https://github.com/heavyblanketpizza/chaos-to-model-overview">GitHub</a>
+      <a href="https://github.com/heavyblanketpizza/chaos-to-model-overview">Overview</a>
+      <a class="cta" href="https://github.com/heavyblanketpizza/chaos-to-model">Engine on GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Private pilot · Apple Silicon</span>
+    <span class="eyebrow">Apache-2.0 open source · Apple Silicon and Linux GPU pods</span>
     <h1>Private documents&nbsp;in.<br> Training data you can trace&nbsp;out.</h1>
-    <p class="lede">Chaos-to-Model turns a folder of PDFs, scans, EPUB ebooks and modern office files into training data on one Mac. Every row keeps its source file and its place in that file (for a PDF or scan, the page and where known the box on it), so a generated answer can be traced to the passage it came from.</p>
+    <p class="lede">Chaos-to-Model turns folders of PDFs, scans, EPUB ebooks, office files, web pages, Markdown, plain text, LaTeX, and raster images into training data for text and vision models on hardware you control. Every row keeps its source file hash and location, including page and bounding box on scans, so any answer traces back to its exact passage or crop.</p>
     <div class="actions">
-      <a class="btn primary" href="#demos">Watch the demos</a>
+      <a class="btn primary" href="https://github.com/heavyblanketpizza/chaos-to-model">Get the engine on GitHub</a>
+      <a class="btn" href="#demos">Watch the demos</a>
       <a class="btn" href="https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/main/docs/benchmarks.md">Read the benchmark</a>
     </div>
   </div>
@@ -177,13 +179,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <p class="kicker">Demos</p>
       <h2 id="live">A real session, start to finish</h2>
-      <p class="intro">A two-page Korean scan is parsed, its table opens beside the source page, three pipelines are compared on the same file, and the signed export is verified. Recorded at 2× in a demo console that drives the engine.</p>
+      <p class="intro">A two-page Korean scan is parsed, its table opens beside the source page, three pipelines are compared on the same file, and the signed export is verified. Recorded at 2x in early November 2026 in a demo console that drives the engine.</p>
       <div class="frame">
         <video id="hero-video" muted loop playsinline preload="metadata" poster="assets/films/live-session.jpg" aria-label="Terminal session: parsing a Korean scan and verifying a signed export">
           <source src="media/films/live-session.mp4" type="video/mp4">
         </video>
       </div>
-      <p class="note">The parse, the table, its source box and the signature check are live output. The recipe comparison reads the recorded benchmark runs.</p>
+      <p class="note">The parse, the table, its source box, and the signature check are live output. The recipe comparison reads the recorded benchmark runs. For the December 2026 Signal Deck and Four-Act Cassette Deck terminal view, see <a href="https://github.com/heavyblanketpizza/chaos-to-model#watch-it-run">heavyblanketpizza/chaos-to-model</a>.</p>
 
       <div class="films">
         <article class="film" id="story">
@@ -214,7 +216,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <p class="kicker">At a glance</p>
       <h2>Same files. Same teacher. Different results.</h2>
-      <p class="intro">Twelve files, matched by SHA-256: eight Korean agricultural guides and four Project Gutenberg books. Each pipeline used the same local teacher model.</p>
+      <p class="intro">These counts come from the 4 November 2026 text-only benchmark. Every pipeline ran on the same 12 files, matched by SHA-256, using the same local teacher model. The corpus holds eight Korean agricultural guides and four Project Gutenberg books.</p>
       <figure class="chart">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/charts/kpis-dark.svg">
@@ -239,7 +241,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="legend" aria-label="Status legend">
         <span><span class="chip shipped">Shipped</span> in the current engine</span>
         <span><span class="chip mixed">Partly shipped</span> some layers built</span>
-        <span><span class="chip roadmap">Not built</span> sketched, not on the plan as of December 1, 2026</span>
+        <span><span class="chip roadmap">Not built</span> sketched, not on the plan as of December 16, 2026</span>
       </div>
       <div class="grid" id="clips"></div>
     </div>
@@ -249,7 +251,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <p class="kicker">Results</p>
       <h2>Benchmarked against Unsloth Data Recipes and NeMo Curator</h2>
-      <p class="intro">Unsloth ran its PDF Document QA recipe at a pinned Studio commit; NeMo Curator ran its Nemotron-CC recipes at v1.4.0. Every change from the upstream recipes is recorded in the <a href="https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/main/docs/benchmarks.md">full report</a>.</p>
+      <p class="intro">These results come from the 4 November 2026 text-only benchmark. Unsloth ran its PDF Document QA recipe at a pinned Studio commit, and NeMo Curator ran its Nemotron-CC recipes at v1.4.0. Every change from the upstream recipes is recorded in the <a href="https://github.com/heavyblanketpizza/chaos-to-model-overview/blob/main/docs/benchmarks.md">full report</a>.</p>
 
       <div class="callouts">
         <div class="callout"><b>+5.0 pts</b><span>exact-match answers over NeMo Curator, 95% interval +1.1 to +8.8, from 377 training rows against 1,396</span></div>
@@ -278,7 +280,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <span>Built by Juha Chung at <a href="https://www.westofthesun.com">West of the Sun</a> (태양의서쪽), Korea.</span>
+    <span>Built by Juha Chung at <a href="https://www.westofthesun.com">West of the Sun</a> (태양의서쪽), Korea. Engine source code under <a href="https://github.com/heavyblanketpizza/chaos-to-model">Apache-2.0</a>.</span>
     <span>Guide pages: Rural Development Administration (농촌진흥청). Ebooks: Project Gutenberg.</span>
   </div>
 </footer>
@@ -289,11 +291,11 @@ const CLIPS = [
   ["02-ingestion", "Ingestion", "mixed", "Sandboxed document parsing keyed by SHA-256 into a manifest is built. Audio transcription and video keyframes are not built."],
   ["03-naive-extraction", "Naive extraction", null, "The problem c2m exists to solve: text pulled straight from PDF bytes loses layout, and with it meaning."],
   ["04-structure-aware", "Structure-aware reading", "shipped", "The page becomes a structured document whose headings, sections and tables keep their place."],
-  ["05-deduplication", "Layered deduplication", "mixed", "Exact and near-duplicate layers are built. Semantic deduplication by embedding similarity is not built."],
+  ["05-deduplication", "Layered deduplication", "mixed", "Exact and near-duplicate layers are built. Semantic deduplication by embedding similarity is not built, while embedding checks run for test-leak detection."],
   ["06-dataset-layers", "Three dataset layers", "mixed", "Pretraining text and instruction sets are built. Steering vectors are not built."],
-  ["07-pretraining-corpora", "Pretraining corpora", "mixed", "Structure-aware chunks and model-written figure descriptions are built. Interleaved image tokens are not built; rows that pair a page image with its text are planned."],
-  ["08-sft-datasets", "Fine-tuning sets", "shipped", "An illustration of where instruction data leads: domain knowledge with a voice. SFT, preference and RL sets are built."],
-  ["09-sft-synthesis", "Grounded synthesis", "shipped", "Candidates are mined from passages, checked against their evidence, and written as SFT and preference sets."],
+  ["07-pretraining-corpora", "Pretraining corpora", "mixed", "Structure-aware chunks, model-written figure descriptions, and interleaved text-and-image rows with cropped figures and page images are built. Binary image token packing is not built."],
+  ["08-sft-datasets", "Fine-tuning sets", "shipped", "An illustration of where instruction data leads: domain knowledge with a voice. Text and vision SFT, preference, and RL sets are built."],
+  ["09-sft-synthesis", "Grounded synthesis", "shipped", "Seven text recipes run by default and six vision recipes are ready in c2m.toml. Candidates are checked against their evidence and exported as SFT, preference, and RL sets."],
   ["10-steering-vectors", "Steering vectors", "roadmap", "Contrastive response pairs as a third dataset layer, for behaviour control at inference."],
   ["11-vector-anatomy", "Anatomy of a steering vector", "roadmap", "The mean difference of hidden states between contrastive completions."],
 ];
